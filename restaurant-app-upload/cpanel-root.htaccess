@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # منع الوصول المباشر للملفات الحساسة
+    RewriteRule ^(\.env|composer\.(json|lock)|package(-lock)?\.json|artisan|render\.yaml|Dockerfile)$ - [F,L,NC]
+
+    # توجيه كل الطلبات إلى مجلد public
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

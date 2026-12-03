@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: aldiwan-restaurant
+    runtime: docker
+    plan: free
+    envVars:
+      - key: APP_NAME
+        value: "مطعم الديوان"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: SEED_ON_START
+        value: "true"
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
